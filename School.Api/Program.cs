@@ -49,11 +49,14 @@ namespace School.Api
             //options.UseLazyLoadingProxies().UseSqlServer(connect)); //using  lazyloding
             options.UseSqlServer(connect));
             // without lazyloding
-            builder.Services.AddIdentity<ApplicationUser, IdentityRole>().
-             AddEntityFrameworkStores<ApplicationDbContext>();
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(option =>
+            {
+                option.SignIn.RequireConfirmedEmail = true;
+            }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
             builder.Services.AddScoped(typeof(IGenericRebosatory<>), typeof(GenericRebosatory<>));
             builder.Services.AddScoped<ITokenReposatory, TokenReposatory>();
             builder.Services.AddAutoMapper(typeof(HeperMapper).Assembly);
+            builder.Services.AddScoped<IEmailService, EmailSender>();
 
             builder.Services.AddScoped<ResponseHandler>();
 

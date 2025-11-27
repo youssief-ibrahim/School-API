@@ -163,6 +163,10 @@ namespace School.EF.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -245,7 +249,7 @@ namespace School.EF.Migrations
                         .IsUnique()
                         .HasFilter("[InsManger] IS NOT NULL");
 
-                    b.ToTable("Departments");
+                    b.ToTable("Departments", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.DepartmetSubject", b =>
@@ -260,7 +264,7 @@ namespace School.EF.Migrations
 
                     b.HasIndex("SubID");
 
-                    b.ToTable("DepartmetsSubjects");
+                    b.ToTable("DepartmetsSubjects", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.InstractorSubject", b =>
@@ -275,7 +279,7 @@ namespace School.EF.Migrations
 
                     b.HasIndex("SubID");
 
-                    b.ToTable("InstractorsSubjects");
+                    b.ToTable("InstractorsSubjects", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.Instructor", b =>
@@ -313,7 +317,7 @@ namespace School.EF.Migrations
 
                     b.HasIndex("SupervisorId");
 
-                    b.ToTable("Instructors");
+                    b.ToTable("Instructors", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.Student", b =>
@@ -346,7 +350,7 @@ namespace School.EF.Migrations
 
                     b.HasIndex("DID");
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.StudentSubject", b =>
@@ -364,7 +368,7 @@ namespace School.EF.Migrations
 
                     b.HasIndex("SubID");
 
-                    b.ToTable("StudentsSubjects");
+                    b.ToTable("StudentsSubjects", (string)null);
                 });
 
             modelBuilder.Entity("School.Core.Models.Subject", b =>
@@ -385,7 +389,7 @@ namespace School.EF.Migrations
 
                     b.HasKey("SubID");
 
-                    b.ToTable("Subjects");
+                    b.ToTable("Subjects", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -441,7 +445,7 @@ namespace School.EF.Migrations
 
             modelBuilder.Entity("School.Core.Models.ApplicationUser", b =>
                 {
-                    b.OwnsMany("School.Core.Models.RefreshToken", "RefreshTokens", b1 =>
+                    b.OwnsMany("School.Core.Models.ApplicationUser.RefreshTokens#School.Core.Models.RefreshToken", "RefreshTokens", b1 =>
                         {
                             b1.Property<string>("ApplicationUserId")
                                 .HasColumnType("nvarchar(450)");
@@ -467,7 +471,7 @@ namespace School.EF.Migrations
 
                             b1.HasKey("ApplicationUserId", "Id");
 
-                            b1.ToTable("RefreshToken");
+                            b1.ToTable("RefreshToken", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("ApplicationUserId");

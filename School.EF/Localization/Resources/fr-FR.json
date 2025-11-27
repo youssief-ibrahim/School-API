@@ -33,5 +33,10 @@
     "cannotremoveroles": "Impossible de supprimer les rôles de l'utilisateur avec des rôles attribués",
     "cannotaddroles": "Impossible d'ajouter des rôles à l'utilisateur avec des rôles attribués",
     "rolesupdated": "Rôles mis à jour avec succès",
-    "permissionsupdated": "Autorisations mises à jour avec succès"
+    "permissionsupdated": "Autorisations mises à jour avec succès",
+    "emailnotconfirmed": "E-mail non confirmé",
+    "confirmemail": "E-mail confirmé avec succès",
+    "codesend": "Code envoyé à votre e-mail avec succès",
+    "invalidcode": "Code invalide",
+    "passwordreset": "Réinitialisation du mot de passe réussie"
 }

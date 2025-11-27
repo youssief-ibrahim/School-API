@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using School.Core.DTO.Auth;
+using School.Core.IRebosatory;
 using School.Core.Models;
 using School.EF.Seeds;
 
@@ -15,12 +17,15 @@ namespace School.Api.Controllers
         private readonly UserManager<ApplicationUser> userManager;
         private readonly RoleManager<IdentityRole>roleManager;
         private readonly IStringLocalizer<AccountController> localizer;
+        private readonly IEmailService emailService;
 
-        public AccountController(UserManager<ApplicationUser> userManager,IStringLocalizer<AccountController> localizer, RoleManager<IdentityRole> roleManager)
+
+        public AccountController(UserManager<ApplicationUser> userManager,IStringLocalizer<AccountController> localizer, RoleManager<IdentityRole> roleManager, IEmailService emailService)
         {
             this.userManager = userManager;
             this.localizer = localizer;
             this.roleManager = roleManager;
+            this.emailService = emailService;
         }
 
         [HttpPost("register")]
@@ -46,6 +51,19 @@ namespace School.Api.Controllers
             if (result.Succeeded)
             {
                 await userManager.AddToRoleAsync(user, "User");
+                //send email confirmation
+                var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
+                var confirmationLink =
+     $"{Request.Scheme}://{Request.Host}/api/EmailConfirmation/confirm?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+
+                //message service to send the email
+                await emailService.SendEmailAsync(
+                  //"test@gmail.com",
+                  register.Email,
+                   "Confirm your email",
+                   $"{confirmationLink}"
+                  );
+
                 return Ok(localizer["register"].Value);
             }
 

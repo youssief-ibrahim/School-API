@@ -33,6 +33,11 @@
     "cannotremoveroles": "Cannot remove roles from user with assigned roles",
     "cannotaddroles": "Cannot add roles to user with assigned roles",
     "rolesupdated": "Roles updated successfully",
-    "permissionsupdated": "Permissions updated successfully"
+    "permissionsupdated": "Permissions updated successfully",
+    "emailnotconfirmed": "Email not confirmed",
+    "confirmemail": "Email confirmed successfully",
+    "codesend": "Code sent to your email successfully",
+    "invalidcode": "Invalid code",
+    "passwordreset": "Password reset successfully"
 
 }

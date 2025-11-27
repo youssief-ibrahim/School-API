@@ -34,6 +34,8 @@ namespace School.Api.Controllers
 
             if (!await userManager.CheckPasswordAsync(user, dto.Password))
                 return BadRequest(localizer["invalidpassword"].Value);
+            if(!user.EmailConfirmed)
+                return BadRequest(localizer["emailnotconfirmed"].Value);
 
             // Generate access token
             var accessToken = await tokenService.GenerateJwtToken(user, userManager);
